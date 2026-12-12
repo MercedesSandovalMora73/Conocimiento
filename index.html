@@ -3,19 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CONOCIMIENTO | Navegador Universal Cuántico</title>
+    <title>CONOCIMIENTO OS v3.0 | Navegador Cuántico Omni-Universal</title>
     <style>
         :root {
-            --bg-void: #070410;
-            --bg-cosmos: #150f30;
+            --bg-void: #06030f;
+            --bg-cosmos: #140e2e;
             --bg-nebula: #302b63;
             --gold-primary: #FFD700;
             --gold-glow: rgba(255, 215, 0, 0.45);
             --cyan-quantum: #00f2fe;
+            --violet-neon: #b84dff;
             --text-light: #f4f1ff;
             --text-muted: #b8b0d8;
-            --glass-bg: rgba(21, 15, 48, 0.86);
-            --glass-border: rgba(255, 215, 0, 0.35);
+            --glass-bg: rgba(20, 14, 46, 0.88);
+            --glass-border: rgba(255, 215, 0, 0.38);
         }
 
         * {
@@ -44,19 +45,18 @@
             pointer-events: none;
         }
 
-        /* BARRA SUPERIOR DE NAVEGADOR */
+        /* CHROME DEL NAVEGADOR CUÁNTICO */
         .browser-chrome {
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(11, 7, 28, 0.94);
+            background: rgba(9, 6, 24, 0.96);
             border-bottom: 1px solid var(--gold-primary);
-            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.75);
-            backdrop-filter: blur(14px);
+            box-shadow: 0 6px 30px rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(16px);
             padding: 8px 12px 10px;
         }
 
-        /* Pestañas del Navegador */
         .tabs-strip {
             display: flex;
             align-items: center;
@@ -65,10 +65,7 @@
             padding-bottom: 8px;
             scrollbar-width: none;
         }
-
-        .tabs-strip::-webkit-scrollbar {
-            display: none;
-        }
+        .tabs-strip::-webkit-scrollbar { display: none; }
 
         .browser-tab {
             display: flex;
@@ -79,7 +76,7 @@
             background: rgba(48, 43, 99, 0.45);
             border: 1px solid rgba(255, 215, 0, 0.25);
             color: var(--text-muted);
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             cursor: pointer;
             white-space: nowrap;
             transition: all 0.2s ease;
@@ -87,29 +84,16 @@
         }
 
         .browser-tab.active {
-            background: linear-gradient(135deg, #3c357a, #241e52);
+            background: linear-gradient(135deg, #433b8a, #241e52);
             border-color: var(--gold-primary);
             color: var(--gold-primary);
             font-weight: 700;
-            box-shadow: 0 0 12px var(--gold-glow);
+            box-shadow: 0 0 14px var(--gold-glow);
         }
 
-        .tab-title {
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .tab-close {
-            font-size: 0.85rem;
-            opacity: 0.7;
-            padding: 0 3px;
-            border-radius: 50%;
-        }
-
-        .tab-close:hover {
-            opacity: 1;
-            color: #ff6b6b;
-        }
+        .tab-title { overflow: hidden; text-overflow: ellipsis; }
+        .tab-close { font-size: 0.85rem; opacity: 0.7; padding: 0 3px; border-radius: 50%; }
+        .tab-close:hover { opacity: 1; color: #ff6b6b; }
 
         .new-tab-btn {
             width: 28px;
@@ -126,17 +110,13 @@
             justify-content: center;
             transition: 0.2s;
         }
+        .new-tab-btn:hover { background: var(--gold-primary); color: #090618; }
 
-        .new-tab-btn:hover {
-            background: var(--gold-primary);
-            color: #0b071c;
-        }
-
-        /* Controles de Navegación y Omnibox */
+        /* Controles y Omnibox Inteligente */
         .nav-controls {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
         }
 
         .nav-btn {
@@ -146,7 +126,7 @@
             border: 1px solid rgba(255, 215, 0, 0.4);
             background: rgba(48, 43, 99, 0.55);
             color: var(--gold-primary);
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -154,26 +134,21 @@
             flex-shrink: 0;
             transition: 0.2s;
         }
-
-        .nav-btn:hover {
-            background: var(--gold-primary);
-            color: #0b071c;
-            box-shadow: 0 0 12px var(--gold-glow);
-        }
+        .nav-btn:hover { background: var(--gold-primary); color: #090618; box-shadow: 0 0 12px var(--gold-glow); }
 
         .omnibox-wrapper {
             flex: 1;
             display: flex;
             align-items: center;
-            background: rgba(7, 4, 16, 0.92);
+            background: rgba(6, 3, 15, 0.95);
             border: 1px solid var(--gold-primary);
             border-radius: 999px;
-            padding: 4px 14px;
-            box-shadow: inset 0 0 10px rgba(255, 215, 0, 0.15);
+            padding: 3px 12px;
+            box-shadow: inset 0 0 12px rgba(255, 215, 0, 0.18);
         }
 
         .protocol-badge {
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 800;
             color: var(--cyan-quantum);
             margin-right: 8px;
@@ -186,174 +161,177 @@
             background: transparent;
             border: none;
             color: var(--text-light);
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             outline: none;
             padding: 6px 0;
         }
 
         .go-btn {
-            padding: 6px 16px;
+            padding: 6px 14px;
             border-radius: 999px;
             border: none;
             background: var(--gold-primary);
-            color: #0b071c;
+            color: #090618;
             font-weight: 800;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             cursor: pointer;
             margin-left: 6px;
             transition: 0.2s;
         }
+        .go-btn:hover { box-shadow: 0 0 15px var(--gold-glow); transform: scale(1.03); }
 
-        .go-btn:hover {
-            box-shadow: 0 0 15px var(--gold-glow);
-            transform: scale(1.03);
-        }
-
-        /* Barra de Marcadores Rápidos */
+        /* Barra de Herramientas y Marcadores */
         .bookmarks-bar {
             display: flex;
-            gap: 8px;
+            gap: 7px;
             overflow-x: auto;
             padding-top: 8px;
             scrollbar-width: none;
         }
-
-        .bookmarks-bar::-webkit-scrollbar {
-            display: none;
-        }
+        .bookmarks-bar::-webkit-scrollbar { display: none; }
 
         .bookmark-pill {
             padding: 4px 12px;
             border-radius: 999px;
             background: rgba(255, 215, 0, 0.1);
-            border: 1px solid rgba(255, 215, 0, 0.3);
+            border: 1px solid rgba(255, 215, 0, 0.32);
             color: var(--text-light);
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             cursor: pointer;
             white-space: nowrap;
             transition: 0.2s;
         }
-
         .bookmark-pill:hover {
             border-color: var(--gold-primary);
             color: var(--gold-primary);
-            background: rgba(255, 215, 0, 0.2);
+            background: rgba(255, 215, 0, 0.22);
         }
 
-        /* ÁREA DE CONTENIDO DEL NAVEGADOR */
+        /* ÁREA PRINCIPAL */
         .viewport-container {
             position: relative;
             z-index: 1;
             flex: 1;
-            max-width: 1150px;
+            max-width: 1180px;
             width: 100%;
             margin: 0 auto;
-            padding: 18px 14px 50px;
+            padding: 16px 14px 60px;
         }
 
-        /* Vista Web / Iframe / Enciclopedia */
+        /* Visor Web Iframe */
         .web-frame-wrapper {
             display: none;
             background: var(--glass-bg);
             border: 1px solid var(--gold-primary);
             border-radius: 22px;
             overflow: hidden;
-            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.65);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.75);
         }
 
         .web-frame-header {
             display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
             justify-content: space-between;
             align-items: center;
             padding: 10px 16px;
-            background: rgba(48, 43, 99, 0.7);
-            border-bottom: 1px solid rgba(255, 215, 0, 0.3);
-            font-size: 0.85rem;
-        }
-
-        .external-open-btn {
-            padding: 5px 12px;
-            border-radius: 999px;
-            background: var(--gold-primary);
-            color: #0b071c;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 0.78rem;
+            background: rgba(48, 43, 99, 0.8);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.35);
+            font-size: 0.82rem;
         }
 
         iframe#quantum-iframe {
             width: 100%;
-            height: 72vh;
+            height: 74vh;
             border: none;
             background: #ffffff;
         }
 
-        /* Vista Portal Principal CONOCIMIENTO */
+        /* Vista de Grafo Neuronal del Saber */
+        .graph-wrapper {
+            display: none;
+            background: var(--glass-bg);
+            border: 1px solid var(--gold-primary);
+            border-radius: 24px;
+            padding: 16px;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        #knowledge-graph-canvas {
+            width: 100%;
+            height: 360px;
+            background: radial-gradient(circle at center, #1b1442 0%, #070412 100%);
+            border-radius: 18px;
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            cursor: pointer;
+        }
+
+        /* Cabecera Portal */
         .portal-header {
             text-align: center;
-            padding: 20px 16px;
+            padding: 18px 16px;
             background: var(--glass-bg);
             border: 1px solid var(--glass-border);
             border-radius: 24px;
-            margin-bottom: 18px;
-            backdrop-filter: blur(10px);
+            margin-bottom: 16px;
+            backdrop-filter: blur(12px);
+            position: relative;
         }
 
         h1 {
-            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            font-size: clamp(1.8rem, 5vw, 2.9rem);
             font-weight: 800;
-            letter-spacing: 4px;
-            background: linear-gradient(90deg, #fff6b3, var(--gold-primary), #ffaa00);
+            letter-spacing: 5px;
+            background: linear-gradient(90deg, #fff6b3, var(--gold-primary), #ffaa00, var(--cyan-quantum));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
+        /* Matriz A-Z y 0-9 */
         .matrix-section {
             background: var(--glass-bg);
             border: 1px solid var(--glass-border);
             border-radius: 22px;
             padding: 14px;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
             backdrop-filter: blur(10px);
         }
 
         .alphanum-grid {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px;
+            gap: 5px;
             justify-content: center;
         }
 
         .node-key {
-            width: 34px;
-            height: 34px;
+            width: 33px;
+            height: 33px;
             border-radius: 50%;
             border: 1px solid rgba(255, 215, 0, 0.35);
-            background: rgba(12, 8, 28, 0.85);
+            background: rgba(12, 8, 28, 0.88);
             color: var(--text-light);
             font-weight: 700;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             cursor: pointer;
             transition: 0.2s;
         }
-
         .node-key:hover, .node-key.selected {
             background: var(--gold-primary);
-            color: #0b071c;
+            color: #090618;
             box-shadow: 0 0 14px var(--gold-glow);
-            transform: scale(1.1);
+            transform: scale(1.12);
         }
 
+        /* Grid Principal */
         .grid-layout {
             display: grid;
             grid-template-columns: 1fr;
             gap: 18px;
         }
-
-        @media (min-width: 840px) {
-            .grid-layout {
-                grid-template-columns: 1.35fr 0.85fr;
-            }
+        @media (min-width: 860px) {
+            .grid-layout { grid-template-columns: 1.38fr 0.82fr; }
         }
 
         .panel {
@@ -361,21 +339,22 @@
             border: 1px solid var(--glass-border);
             border-radius: 22px;
             padding: 18px;
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(12px);
         }
 
         .panel-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.22);
             padding-bottom: 10px;
             margin-bottom: 14px;
         }
 
         .panel-header h2 {
-            font-size: 1.05rem;
+            font-size: 1.02rem;
             color: var(--gold-primary);
+            letter-spacing: 0.5px;
         }
 
         .cards-container {
@@ -385,79 +364,78 @@
         }
 
         .knowledge-card {
-            background: rgba(14, 10, 35, 0.88);
-            border: 1px solid rgba(255, 215, 0, 0.25);
+            background: rgba(13, 9, 34, 0.9);
+            border: 1px solid rgba(255, 215, 0, 0.26);
             border-radius: 16px;
             padding: 14px;
             cursor: pointer;
-            transition: 0.2s;
+            transition: 0.22s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
-
         .knowledge-card:hover {
             border-color: var(--gold-primary);
-            transform: translateY(-2px);
-            box-shadow: 0 5px 18px rgba(255, 215, 0, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.22);
         }
 
-        .card-tag {
-            font-size: 0.68rem;
-            color: var(--cyan-quantum);
-            text-transform: uppercase;
-            margin-bottom: 4px;
-        }
-
-        .card-title {
-            font-size: 1rem;
-            font-weight: 700;
-            color: var(--gold-primary);
-            margin-bottom: 6px;
-        }
-
-        .card-desc {
-            font-size: 0.84rem;
-            color: var(--text-muted);
-            line-height: 1.4;
-        }
-
+        .card-tag { font-size: 0.68rem; color: var(--cyan-quantum); text-transform: uppercase; margin-bottom: 4px; }
+        .card-title { font-size: 0.98rem; font-weight: 700; color: var(--gold-primary); margin-bottom: 6px; }
+        .card-desc { font-size: 0.83rem; color: var(--text-muted); line-height: 1.42; }
         .card-formula {
             margin-top: 8px;
-            background: rgba(48, 43, 99, 0.55);
+            background: rgba(48, 43, 99, 0.58);
             padding: 5px 8px;
             border-radius: 8px;
             font-family: 'Courier New', monospace;
-            font-size: 0.78rem;
+            font-size: 0.77rem;
             color: #fff3a1;
             border-left: 3px solid var(--gold-primary);
         }
 
+        /* Visor de Síntesis y Voz */
         .visor-box {
-            background: rgba(8, 5, 22, 0.92);
-            border: 1px solid rgba(0, 242, 254, 0.35);
+            background: rgba(7, 4, 20, 0.94);
+            border: 1px solid rgba(0, 242, 254, 0.38);
             border-radius: 16px;
             padding: 14px;
             margin-bottom: 14px;
-            min-height: 180px;
+            min-height: 200px;
         }
 
-        .visor-title {
-            color: var(--cyan-quantum);
-            font-weight: 700;
+        .visor-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
             margin-bottom: 8px;
         }
 
-        .visor-content {
-            font-size: 0.88rem;
-            line-height: 1.5;
+        .visor-title { color: var(--cyan-quantum); font-weight: 700; font-size: 0.98rem; }
+        .visor-content { font-size: 0.87rem; line-height: 1.52; }
+
+        .mini-action-btn {
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--cyan-quantum);
+            background: rgba(0, 242, 254, 0.12);
+            color: var(--cyan-quantum);
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
         }
+        .mini-action-btn:hover { background: var(--cyan-quantum); color: #06030f; }
 
         .vault-input {
             width: 100%;
             padding: 9px 12px;
             border-radius: 12px;
             border: 1px solid rgba(255, 215, 0, 0.35);
-            background: rgba(10, 6, 24, 0.9);
+            background: rgba(10, 6, 24, 0.92);
             color: var(--text-light);
-            font-size: 0.84rem;
+            font-size: 0.83rem;
             margin-bottom: 8px;
             outline: none;
         }
@@ -472,83 +450,107 @@
             font-weight: 700;
             cursor: pointer;
             transition: 0.2s;
+            font-size: 0.84rem;
         }
+        .pill-btn:hover { background: var(--gold-primary); color: #090618; box-shadow: 0 0 15px var(--gold-glow); }
 
-        .pill-btn:hover {
-            background: var(--gold-primary);
-            color: #0b071c;
+        .vault-tools {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
         }
 
         .console-log {
-            background: #05030d;
+            background: #04020b;
             border: 1px solid rgba(255, 215, 0, 0.25);
             border-radius: 14px;
             padding: 10px;
-            height: 140px;
+            height: 130px;
             overflow-y: auto;
             font-family: 'Courier New', monospace;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             color: #9ef0ff;
             margin-top: 12px;
         }
+
+        .wiki-result-item {
+            background: rgba(48, 43, 99, 0.35);
+            border: 1px solid rgba(255, 215, 0, 0.22);
+            border-radius: 12px;
+            padding: 10px;
+            margin-top: 8px;
+            transition: 0.2s;
+        }
+        .wiki-result-item:hover { border-color: var(--gold-primary); }
     </style>
 </head>
 <body>
 
 <canvas id="quantum-canvas"></canvas>
 
-<!-- INTERFAZ DE NAVEGADOR CUÁNTICO -->
+<!-- CHROME DE NAVEGADOR CUÁNTICO v3.0 -->
 <div class="browser-chrome">
-    <!-- Pestañas -->
     <div class="tabs-strip" id="tabs-strip">
-        <button class="new-tab-btn" onclick="createNewTab('conocimiento://inicio', 'Núcleo Central')" title="Nueva pestaña">+</button>
+        <button class="new-tab-btn" onclick="createNewTab('conocimiento://inicio', 'CONOCIMIENTO')" title="Nueva pestaña">+</button>
     </div>
 
-    <!-- Barra de Controles y Direcciones -->
     <div class="nav-controls">
         <button class="nav-btn" onclick="goBack()" title="Atrás">◀</button>
         <button class="nav-btn" onclick="goForward()" title="Adelante">▶</button>
         <button class="nav-btn" onclick="reloadCurrentTab()" title="Recargar">↻</button>
-        <button class="nav-btn" onclick="navigateTo('conocimiento://inicio')" title="Inicio CONOCIMIENTO">⌂</button>
+        <button class="nav-btn" onclick="navigateTo('conocimiento://inicio')" title="Núcleo Central">⌂</button>
 
         <div class="omnibox-wrapper">
-            <span class="protocol-badge" id="protocol-badge">IO://</span>
+            <span class="protocol-badge" id="protocol-badge">OS://</span>
             <input type="text" id="omnibox-input" class="omnibox-input"
-                   placeholder="Escribe una URL (https://...) o busca cualquier saber universal..."
+                   placeholder="Busca cualquier saber, escribe una URL (https://...) o calcula (= 299792458 * 2)..."
                    onkeypress="if(event.key==='Enter') handleOmniboxSubmit()">
-            <button class="go-btn" onclick="handleOmniboxSubmit()">IR</button>
+            <button class="go-btn" onclick="handleOmniboxSubmit()">EJECUTAR</button>
         </div>
     </div>
 
-    <!-- Marcadores Universales -->
+    <!-- Barra de Aplicaciones y Marcadores Cuánticos -->
     <div class="bookmarks-bar">
-        <button class="bookmark-pill" onclick="navigateTo('conocimiento://inicio')">✦ Repositorio CONOCIMIENTO</button>
+        <button class="bookmark-pill" onclick="navigateTo('conocimiento://inicio')">✦ Núcleo CONOCIMIENTO</button>
+        <button class="bookmark-pill" onclick="toggleKnowledgeGraph()">🕸 Mapa Neuronal del Saber</button>
         <button class="bookmark-pill" onclick="navigateTo('https://es.wikipedia.org/wiki/Especial:Aleatoria')">◈ Enciclopedia Aleatoria</button>
-        <button class="bookmark-pill" onclick="navigateTo('https://es.wikibooks.org/wiki/Portada')">❖ Wikilibros Universales</button>
-        <button class="bookmark-pill" onclick="navigateTo('https://www.openstreetmap.org/export/embed.html?bbox=-74.6,-4.2,-66.8,12.5&layer=mapnik')">◎ Mapa Planetario</button>
-        <button class="bookmark-pill" onclick="openExternalSearch()">↗ Búsqueda Web Externa</button>
+        <button class="bookmark-pill" onclick="navigateTo('https://es.wikibooks.org/wiki/Portada')">❖ Wikilibros</button>
+        <button class="bookmark-pill" onclick="navigateTo('https://www.openstreetmap.org/export/embed.html?bbox=-74.6,-4.2,-66.8,12.5&layer=mapnik')">◎ Mapa Terrestre</button>
+        <button class="bookmark-pill" onclick="openExternalWebSearch()">↗ Motor Web Externo</button>
     </div>
 </div>
 
-<!-- ÁREA DE VISUALIZACIÓN DEL NAVEGADOR -->
+<!-- ÁREA DE VISUALIZACIÓN -->
 <div class="viewport-container">
 
-    <!-- MODO 1: VISOR WEB INTEGRADO (IFRAME) -->
+    <!-- VISOR WEB INTEGRADO -->
     <div class="web-frame-wrapper" id="web-frame-wrapper">
         <div class="web-frame-header">
             <span id="frame-url-display" style="color: var(--gold-primary); font-weight: 600;">Conectando...</span>
-            <a id="external-fallback-link" href="#" target="_blank" class="external-open-btn">Abrir en pestaña externa ↗</a>
+            <div style="display:flex; gap:8px;">
+                <button class="mini-action-btn" onclick="navigateTo('conocimiento://inicio')">Volver al Núcleo</button>
+                <a id="external-fallback-link" href="#" target="_blank" class="mini-action-btn" style="text-decoration:none; border-color:var(--gold-primary); color:var(--gold-primary);">Abrir Externamente ↗</a>
+            </div>
         </div>
         <iframe id="quantum-iframe" sandbox="allow-same-origin allow-scripts allow-forms allow-popups"></iframe>
     </div>
 
-    <!-- MODO 2: PORTAL NÚCLEO CONOCIMIENTO -->
+    <!-- PORTAL NÚCLEO CONOCIMIENTO -->
     <div id="portal-view">
         <div class="portal-header">
             <h1>CONOCIMIENTO</h1>
-            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 6px;">
-                Navegador Cuántico de Conocimiento Universal Total • Matriz A–Z & 0–9 + Síntesis Global
+            <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 4px;">
+                Sistema Operativo Cognitivo • Navegador Universal, Motor Matemático, Red Neuronal & Bóveda Eterna
             </p>
+        </div>
+
+        <!-- Mapa Neuronal Interactivo (Oculto hasta activarse) -->
+        <div class="graph-wrapper" id="graph-wrapper">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <span style="color:var(--gold-primary); font-weight:700; font-size:0.95rem;">Constelación Interactiva del Conocimiento (Pulsa cualquier nodo estelar)</span>
+                <button class="mini-action-btn" onclick="toggleKnowledgeGraph()">Cerrar Mapa</button>
+            </div>
+            <canvas id="knowledge-graph-canvas"></canvas>
         </div>
 
         <!-- Matriz A-Z y 0-9 -->
@@ -557,35 +559,46 @@
         </div>
 
         <div class="grid-layout">
-            <!-- Nodos del Repositorio -->
+            <!-- Columna Izquierda: Nodos Universales -->
             <div class="panel">
                 <div class="panel-header">
-                    <h2>Nodos del Conocimiento Universal</h2>
+                    <h2>Matriz de Conocimiento Universal</h2>
                     <span id="node-count" style="font-size: 0.78rem; color: var(--gold-primary);"></span>
                 </div>
                 <div class="cards-container" id="cards-container"></div>
             </div>
 
-            <!-- Visor de Síntesis e Inyector -->
+            <!-- Columna Derecha: Síntesis, Voz y Bóveda -->
             <div class="panel">
                 <div class="panel-header">
-                    <h2>Síntesis & Exploración en Vivo</h2>
+                    <h2>Visor de Síntesis & Motor Multi-Fuente</h2>
                 </div>
 
                 <div class="visor-box">
-                    <div class="visor-title" id="visor-title">Núcleo Listo para Navegar</div>
+                    <div class="visor-header-bar">
+                        <div class="visor-title" id="visor-title">Núcleo Omni-Universal Activo</div>
+                        <button class="mini-action-btn" id="speak-btn" onclick="speakVisorContent()">🔊 Escuchar</button>
+                    </div>
                     <div class="visor-content" id="visor-content">
-                        Usa la barra superior de direcciones para navegar por la web, consultar la enciclopedia universal en tiempo real o explorar los axiomas fundamentales de la matriz A–Z / 0–9.
+                        Escribe cualquier tema en la barra superior para realizar una búsqueda profunda multi-fuente, introduce una operación matemática (ej. <code>= 3^4 + sqrt(144)</code>) o pulsa cualquier nodo de la matriz A–Z / 0–9.
                     </div>
                 </div>
 
                 <div class="panel-header">
-                    <h2>Inscribir Nuevo Saber</h2>
+                    <h2>Expandir & Respaldar Bóveda</h2>
                 </div>
-                <input type="text" id="new-title" class="vault-input" placeholder="Título del conocimiento...">
-                <input type="text" id="new-category" class="vault-input" placeholder="Área (Física, Filosofía, Código, Química...)">
-                <input type="text" id="new-desc" class="vault-input" placeholder="Definición o fórmula esencial...">
-                <button class="pill-btn" onclick="addCustomKnowledge()">Guardar en el Repositorio</button>
+                <input type="text" id="new-title" class="vault-input" placeholder="Título del conocimiento o descubrimiento...">
+                <input type="text" id="new-category" class="vault-input" placeholder="Dimensión (Física, Filosofía, Código, Química...)">
+                <input type="text" id="new-desc" class="vault-input" placeholder="Definición, ley o fórmula...">
+                <button class="pill-btn" onclick="addCustomKnowledge()">Inscribir en la Bóveda Eterna</button>
+
+                <div class="vault-tools">
+                    <button class="mini-action-btn" style="flex:1; padding:7px;" onclick="exportVaultJSON()">⬇ Exportar Bóveda (.json)</button>
+                    <label class="mini-action-btn" style="flex:1; padding:7px; text-align:center; cursor:pointer;">
+                        ⬆ Importar Bóveda
+                        <input type="file" accept=".json" style="display:none;" onchange="importVaultJSON(event)">
+                    </label>
+                </div>
 
                 <div class="console-log" id="console-log"></div>
             </div>
@@ -594,53 +607,50 @@
 </div>
 
 <script>
-    // Base primordial de conocimiento
     const primordialKnowledge = [
-        { key: "0", title: "Cero Absoluto y Vacío Cuántico", category: "Física & Cosmos", desc: "Estado térmico mínimo (0 K = -273.15 °C) donde persiste la energía del punto cero.", formula: "E₀ = ½ ℏω" },
-        { key: "1", title: "Identidad de Euler", category: "Matemáticas", desc: "Conecta las cinco constantes matemáticas más importantes en una sola ecuación.", formula: "e^(iπ) + 1 = 0" },
-        { key: "2", title: "Dualidad Onda-Partícula", category: "Física Cuántica", desc: "Todo cuanto de energía o materia manifiesta comportamiento ondulatorio y corpuscular.", formula: "λ = h / p" },
-        { key: "3", title: "Geometría del Espacio-Tiempo", category: "Relatividad", desc: "Unificación de las tres dimensiones espaciales y el tiempo en una variedad de 4 dimensiones.", formula: "ds² = -c²dt² + dx² + dy² + dz²" },
-        { key: "A", title: "Átomo y Orbitales Cuánticos", category: "Química", desc: "Estructura fundamental de la materia gobernada por la ecuación de Schrödinger.", formula: "Ĥψ = Eψ" },
-        { key: "B", title: "Big Bang y Expansión Cósmica", category: "Cosmología", desc: "Origen y expansión acelerada del universo observable hace 13.800 millones de años.", formula: "v = H₀ · d" },
-        { key: "C", title: "Conciencia y Mundo de las Ideas", category: "Filosofía", desc: "Reflexión filosófica sobre el origen del pensamiento, la verdad y la percepción.", formula: "Cogito, ergo sum" },
-        { key: "D", title: "ADN y Código de la Vida", category: "Biología", desc: "Molécula portadora de la información genética universal de todos los seres vivos.", formula: "A-T | C-G" },
-        { key: "E", title: "Equivalencia Masa-Energía", category: "Física", desc: "La masa es una forma concentrada de energía.", formula: "E = m · c²" },
-        { key: "F", title: "Fotón y Espectro Luminoso", category: "Óptica", desc: "Partícula elemental de la luz responsable de los fenómenos electromagnéticos y ópticos.", formula: "c = λ · f" },
-        { key: "G", title: "Gravitación Universal", category: "Astrofísica", desc: "Interacción fundamental que mantiene unidos planetas, estrellas y galaxias.", formula: "F = G(m₁m₂)/r²" },
-        { key: "I", title: "Información y Entropía de Shannon", category: "Computación", desc: "Medida matemática fundamental de la información y la comunicación digital.", formula: "H = -∑ P(x) log₂ P(x)" },
-        { key: "L", title: "Lógica e Incompletitud de Gödel", category: "Matemáticas", desc: "Todo sistema formal consistente contiene verdades indemostrables dentro de sí mismo.", formula: "∀x (P(x) → Q(x))" },
-        { key: "N", title: "Nomenclatura Química IUPAC", category: "Química", desc: "Sistema universal para nombrar compuestos químicos y estados de oxidación.", formula: "Fe₂O₃ • CO₂ • SO₃" },
-        { key: "P", title: "Principio de Incertidumbre", category: "Física Cuántica", desc: "Límite fundamental en la precisión simultánea de posición y momento.", formula: "Δx · Δp ≥ ℏ/2" },
-        { key: "S", title: "Sócrates y la Mayéutica", category: "Filosofía", desc: "Búsqueda dialéctica de la verdad mediante preguntas críticas.", formula: "Sólo sé que no sé nada" },
-        { key: "V", title: "Voltaje y Circuitos AC/DC", category: "Electrotecnia", desc: "Ley de Ohm y comportamiento de la corriente continua y alterna.", formula: "V = I · R" },
-        { key: "Z", title: "Zero-Knowledge & Criptografía", category: "Seguridad", desc: "Pruebas matemáticas de conocimiento cero para privacidad absoluta.", formula: "P(Verificación) → 1" }
+        { key: "0", title: "Cero Absoluto y Vacío Cuántico", category: "Física & Cosmos", desc: "Estado térmico mínimo (0 K = -273.15 °C) donde persisten fluctuaciones cuánticas del punto cero.", formula: "E₀ = ½ ℏω" },
+        { key: "1", title: "Identidad de Euler", category: "Matemáticas", desc: "Une las cinco constantes fundamentales de las matemáticas en una relación perfecta.", formula: "e^(iπ) + 1 = 0" },
+        { key: "2", title: "Dualidad Onda-Partícula", category: "Física Cuántica", desc: "Toda partícula elemental manifiesta propiedades de onda y de corpúsculo.", formula: "λ = h / p" },
+        { key: "3", title: "Geometría del Espacio-Tiempo", category: "Relatividad", desc: "Tejido tetradimensional donde la gravedad emerge como curvatura geométrica.", formula: "ds² = -c²dt² + dx² + dy² + dz²" },
+        { key: "A", title: "Átomo y Orbitales Cuánticos", category: "Química", desc: "Estructura fundamental de la materia descrita por funciones de onda probabilísticas.", formula: "Ĥψ = Eψ" },
+        { key: "B", title: "Big Bang y Expansión Cósmica", category: "Cosmología", desc: "Origen del universo observable hace 13.800 millones de años y su expansión métrica.", formula: "v = H₀ · d" },
+        { key: "C", title: "Conciencia y Mundo de las Ideas", category: "Filosofía", desc: "Exploración platónica y moderna sobre el pensamiento, la verdad y la mente.", formula: "Cogito, ergo sum" },
+        { key: "D", title: "ADN y Código Genético", category: "Biología", desc: "Doble hélice molecular que codifica las instrucciones de toda forma de vida.", formula: "A-T | C-G" },
+        { key: "E", title: "Equivalencia Masa-Energía", category: "Física", desc: "La masa en reposo equivale a una inmensa reserva de energía.", formula: "E = m · c²" },
+        { key: "F", title: "Fotón y Espectro Electromagnético", category: "Óptica", desc: "Cuanto de luz sin masa que viaja a la velocidad límite del universo.", formula: "c = λ · f" },
+        { key: "G", title: "Gravitación Universal", category: "Astrofísica", desc: "Atracción fundamental entre masas que gobierna órbitas planetarias y galaxias.", formula: "F = G(m₁m₂)/r²" },
+        { key: "H", title: "Hidrógeno y Fusión Estelar", category: "Química & Cosmos", desc: "Elemento primordial que alimenta el corazón nuclear de las estrellas.", formula: "4 ¹H → ⁴He + Energía" },
+        { key: "I", title: "Información y Entropía de Shannon", category: "Computación", desc: "Cuantificación matemática de la información y la incertidumbre.", formula: "H = -∑ P(x) log₂ P(x)" },
+        { key: "L", title: "Lógica e Incompletitud de Gödel", category: "Matemáticas", desc: "Todo sistema axiomático consistente posee verdades que no puede demostrar.", formula: "∀x (P(x) → Q(x))" },
+        { key: "M", title: "Memoria de las Civilizaciones", category: "Historia", desc: "Evolución cultural, científica y filosófica de la humanidad a través de las eras.", formula: "Pasado → Saber → Futuro" },
+        { key: "N", title: "Nomenclatura Química IUPAC", category: "Química", desc: "Sistema internacional para formular y nombrar compuestos inorgánicos y orgánicos.", formula: "Fe₂O₃ • CO₂ • SO₃" },
+        { key: "P", title: "Principio de Incertidumbre", category: "Física Cuántica", desc: "Imposibilidad fundamental de medir con precisión infinita posición y momento.", formula: "Δx · Δp ≥ ℏ/2" },
+        { key: "Q", title: "Quarks y Modelo Estándar", category: "Física", desc: "Partículas elementales constituyentes de protones y neutrones.", formula: "u, d, c, s, t, b" },
+        { key: "S", title: "Sócrates y la Mayéutica", category: "Filosofía", desc: "Método dialéctico para alumbrar la verdad mediante preguntas críticas.", formula: "Sólo sé que no sé nada" },
+        { key: "T", title: "Termodinámica y Conservación", category: "Física", desc: "La energía total de un sistema aislado permanece invariante.", formula: "ΔU = Q - W" },
+        { key: "V", title: "Voltaje y Electrotecnia AC/DC", category: "Ingeniería", desc: "Ley de Ohm y comportamiento de circuitos de corriente continua y alterna.", formula: "V = I · R" },
+        { key: "Z", title: "Zero-Knowledge & Criptografía", category: "Seguridad", desc: "Verificación matemática de conocimiento sin revelar la información secreta.", formula: "P(Verificación) → 1" }
     ];
 
     let repositoryData = [];
     let activeKey = null;
-
-    // Estado del Navegador con Pestañas
     let tabs = [];
     let activeTabId = null;
+    let graphNodes = [];
 
-    function initBrowser() {
+    function initOS() {
         const saved = JSON.parse(localStorage.getItem("conocimiento_universal_v1") || "[]");
         repositoryData = [...saved, ...primordialKnowledge];
         buildAlphanumMatrix();
         renderCards(repositoryData);
-        createNewTab("conocimiento://inicio", "CONOCIMIENTO");
-        logConsole("Modo Navegador Cuántico activado.", true);
+        createNewTab("conocimiento://inicio", "CONOCIMIENTO OS");
+        logConsole("CONOCIMIENTO OS v3.0 inicializado con " + repositoryData.length + " nodos.", true);
     }
 
+    // GESTIÓN DE PESTAÑAS
     function createNewTab(url = "conocimiento://inicio", title = "Nueva Pestaña") {
         const id = "tab_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
-        const tab = {
-            id,
-            title,
-            history: [url],
-            historyIndex: 0
-        };
-        tabs.push(tab);
+        tabs.push({ id, title, history: [url], historyIndex: 0 });
         switchTab(id);
     }
 
@@ -648,9 +658,7 @@
         activeTabId = id;
         renderTabs();
         const tab = getCurrentTab();
-        if (tab) {
-            loadUrlInView(tab.history[tab.historyIndex], false);
-        }
+        if (tab) loadUrlInView(tab.history[tab.historyIndex], false);
     }
 
     function closeTab(id, event) {
@@ -662,8 +670,7 @@
         const idx = tabs.findIndex(t => t.id === id);
         tabs = tabs.filter(t => t.id !== id);
         if (activeTabId === id) {
-            const nextTab = tabs[Math.max(0, idx - 1)];
-            switchTab(nextTab.id);
+            switchTab(tabs[Math.max(0, idx - 1)].id);
         } else {
             renderTabs();
         }
@@ -677,40 +684,70 @@
         const strip = document.getElementById("tabs-strip");
         const addBtn = strip.querySelector(".new-tab-btn");
         strip.innerHTML = "";
-
         tabs.forEach(tab => {
             const el = document.createElement("div");
             el.className = "browser-tab" + (tab.id === activeTabId ? " active" : "");
-            el.innerHTML = `
-                <span class="tab-title">${tab.title}</span>
-                <span class="tab-close" onclick="closeTab('${tab.id}', event)">✕</span>
-            `;
+            el.innerHTML = `<span class="tab-title">${tab.title}</span><span class="tab-close" onclick="closeTab('${tab.id}', event)">✕</span>`;
             el.onclick = () => switchTab(tab.id);
             strip.appendChild(el);
         });
-
         strip.appendChild(addBtn);
     }
 
-    // Procesamiento de la Barra de Direcciones (Omnibox)
+    // MOTOR OMNIBOX (URL + CÁLCULO CIENTÍFICO + BÚSQUEDA MULTI-FUENTE)
     function handleOmniboxSubmit() {
         const raw = document.getElementById("omnibox-input").value.trim();
         if (!raw) return;
 
-        // Detectar si es URL directa o dominio
+        // 1. Evaluador Matemático Cuántico (si empieza con '=' o es una expresión numérica pura)
+        if (raw.startsWith("=") || /^[0-9+\-*/().^%\s]+$/.test(raw)) {
+            const expr = raw.replace(/^=/, "").trim();
+            evaluateQuantumMath(expr);
+            return;
+        }
+
+        // 2. Detección de URL o Dominio Web
         const isUrl = /^(https?:\/\/|conocimiento:\/\/)/i.test(raw) || (/^[a-zA-Z0-9-]+\.[a-zA-Z]{2,}/.test(raw) && !raw.includes(" "));
         if (isUrl) {
-            const formattedUrl = /^(https?:\/\/|conocimiento:\/\/)/i.test(raw) ? raw : "https://" + raw;
-            navigateTo(formattedUrl);
+            const formatted = /^(https?:\/\/|conocimiento:\/\/)/i.test(raw) ? raw : "https://" + raw;
+            navigateTo(formatted);
         } else {
             navigateTo("conocimiento://buscar/" + encodeURIComponent(raw));
+        }
+    }
+
+    function evaluateQuantumMath(expr) {
+        try {
+            const sanitized = expr
+                .replace(/\^/g, "**")
+                .replace(/pi/gi, "Math.PI")
+                .replace(/e/gi, "Math.E")
+                .replace(/sqrt\(/gi, "Math.sqrt(")
+                .replace(/sin\(/gi, "Math.sin(")
+                .replace(/cos\(/gi, "Math.cos(")
+                .replace(/tan\(/gi, "Math.tan(")
+                .replace(/log\(/gi, "Math.log10(");
+
+            const result = Function(`"use strict"; return (${sanitized})`)();
+            document.getElementById("protocol-badge").textContent = "MATH://";
+            document.getElementById("web-frame-wrapper").style.display = "none";
+            document.getElementById("portal-view").style.display = "block";
+            document.getElementById("visor-title").textContent = "Cálculo Cuántico Resuelto";
+            document.getElementById("visor-content").innerHTML = `
+                <div class="card-formula" style="font-size:1.05rem; padding:12px;">
+                    Expresión: ${expr}<br>
+                    <strong>Resultado = ${result}</strong>
+                </div>
+            `;
+            logConsole(`Cálculo resuelto: ${expr} = ${result}`, true);
+        } catch {
+            navigateTo("conocimiento://buscar/" + encodeURIComponent(expr));
         }
     }
 
     function navigateTo(url) {
         const tab = getCurrentTab();
         if (!tab) return;
-
         tab.history = tab.history.slice(0, tab.historyIndex + 1);
         tab.history.push(url);
         tab.historyIndex = tab.history.length - 1;
@@ -735,10 +772,7 @@
 
     function reloadCurrentTab() {
         const tab = getCurrentTab();
-        if (tab) {
-            loadUrlInView(tab.history[tab.historyIndex], false);
-            logConsole("Pestaña recargada.");
-        }
+        if (tab) loadUrlInView(tab.history[tab.historyIndex], false);
     }
 
     async function loadUrlInView(url, updateTitle) {
@@ -752,10 +786,10 @@
         omnibox.value = url;
 
         if (url === "conocimiento://inicio") {
-            badge.textContent = "IO://";
+            badge.textContent = "OS://";
             webWrapper.style.display = "none";
             portalView.style.display = "block";
-            if (tab) tab.title = "CONOCIMIENTO";
+            if (tab) tab.title = "CONOCIMIENTO OS";
             renderTabs();
             return;
         }
@@ -767,11 +801,10 @@
             portalView.style.display = "block";
             if (tab) tab.title = "🔍 " + query;
             renderTabs();
-            await executeKnowledgeSynthesis(query);
+            await executeMultiSourceSearch(query);
             return;
         }
 
-        // Navegación Web Externa en Visor Integrado
         badge.textContent = "HTTPS://";
         portalView.style.display = "none";
         webWrapper.style.display = "block";
@@ -780,23 +813,105 @@
         iframe.src = url;
 
         if (tab && updateTitle) {
-            try {
-                tab.title = new URL(url).hostname.replace("www.", "");
-            } catch {
-                tab.title = "Navegación Web";
-            }
+            try { tab.title = new URL(url).hostname.replace("www.", ""); } catch { tab.title = "Web"; }
             renderTabs();
         }
         logConsole("Navegando a: " + url, true);
     }
 
-    function openExternalSearch() {
-        const query = document.getElementById("omnibox-input").value.replace(/^(conocimiento:\/\/buscar\/|conocimiento:\/\/inicio)/, "").trim();
-        const searchUrl = query ? `https://es.wikipedia.org/w/index.php?search=${encodeURIComponent(query)}` : "https://es.wikipedia.org";
-        window.open(searchUrl, "_blank");
+    function openExternalWebSearch() {
+        const raw = document.getElementById("omnibox-input").value.replace(/^(conocimiento:\/\/buscar\/|conocimiento:\/\/inicio)/, "").trim();
+        const url = raw ? `https://duckduckgo.com/?q=${encodeURIComponent(raw)}` : "https://duckduckgo.com";
+        window.open(url, "_blank");
     }
 
-    // Matriz A-Z y 0-9
+    // MOTOR DE BÚSQUEDA MULTI-FUENTE (Local + Wikipedia + Coincidencias Relacionadas)
+    async function executeMultiSourceSearch(query) {
+        const titleEl = document.getElementById("visor-title");
+        const contentEl = document.getElementById("visor-content");
+        titleEl.textContent = "Síntesis Multi-Fuente: " + query;
+        contentEl.innerHTML = `<p style="color: var(--text-muted);">Escaneando axiomas internos y red enciclopédica global para <strong>${query}</strong>...</p>`;
+        logConsole("Búsqueda multi-fuente: " + query, true);
+
+        const localMatches = repositoryData.filter(i =>
+            i.title.toLowerCase().includes(query.toLowerCase()) ||
+            i.desc.toLowerCase().includes(query.toLowerCase())
+        );
+
+        let htmlOutput = "";
+        if (localMatches.length > 0) {
+            const m = localMatches[0];
+            htmlOutput += `
+                <div style="margin-bottom:10px; padding:10px; background:rgba(48,43,99,0.5); border-radius:12px; border-left:3px solid var(--gold-primary);">
+                    <strong style="color:var(--gold-primary);">Núcleo Primordial (${m.category}):</strong>
+                    <p style="margin-top:4px;">${m.desc}</p>
+                    ${m.formula ? `<div class="card-formula">${m.formula}</div>` : ""}
+                </div>
+            `;
+        }
+
+        try {
+            const cleanTerm = query.split(" y ")[0];
+            const url = `https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(cleanTerm)}&srlimit=4&utf8=&format=json&origin=*`;
+            const res = await fetch(url);
+            const data = await res.json();
+
+            if (data.query && data.query.search && data.query.search.length > 0) {
+                const top = data.query.search[0];
+                const sumRes = await fetch(`https://es.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(top.title)}`);
+                const sumData = await sumRes.json();
+                const pageUrl = sumData.content_urls ? sumData.content_urls.desktop.page : `https://es.wikipedia.org/wiki/${encodeURIComponent(top.title)}`;
+
+                htmlOutput += `
+                    <div style="margin-bottom:10px;">
+                        <strong style="color: var(--cyan-quantum);">Tratado Principal (${sumData.title}):</strong>
+                        <p style="margin-top:6px;">${sumData.extract || top.snippet}</p>
+                        <button class="pill-btn" style="margin-top:10px;" onclick="navigateTo('${pageUrl}')">
+                            Abrir Documento Completo en el Navegador
+                        </button>
+                    </div>
+                `;
+
+                if (data.query.search.length > 1) {
+                    htmlOutput += `<div style="margin-top:12px; font-size:0.8rem; color:var(--gold-primary); font-weight:700;">Nodos Relacionados Descubiertos:</div>`;
+                    data.query.search.slice(1).forEach(rel => {
+                        const relUrl = `https://es.wikipedia.org/wiki/${encodeURIComponent(rel.title)}`;
+                        htmlOutput += `
+                            <div class="wiki-result-item">
+                                <div style="font-weight:700; color:var(--text-light);">${rel.title}</div>
+                                <div style="font-size:0.78rem; color:var(--text-muted); margin:4px 0;">${rel.snippet.replace(/<[^>]*>/g, "")}...</div>
+                                <button class="mini-action-btn" onclick="navigateTo('${relUrl}')">Explorar Nodo ↗</button>
+                            </div>
+                        `;
+                    });
+                }
+
+                contentEl.innerHTML = htmlOutput;
+            } else {
+                contentEl.innerHTML = htmlOutput || `<p>No se encontraron registros externos para "${query}".</p>`;
+            }
+        } catch {
+            contentEl.innerHTML = htmlOutput || `<p>Operando en modo autónomo offline.</p>`;
+        }
+    }
+
+    // SINTETIZADOR DE VOZ NEURONAL
+    function speakVisorContent() {
+        if (!("speechSynthesis" in window)) {
+            logConsole("El navegador actual no soporta síntesis de voz.");
+            return;
+        }
+        window.speechSynthesis.cancel();
+        const title = document.getElementById("visor-title").textContent;
+        const text = document.getElementById("visor-content").innerText;
+        const utterance = new SpeechSynthesisUtterance(`${title}. ${text}`);
+        utterance.lang = "es-ES";
+        utterance.rate = 1.02;
+        window.speechSynthesis.speak(utterance);
+        logConsole("Lectura neuronal activada.", true);
+    }
+
+    // MATRIZ A-Z y 0-9
     function buildAlphanumMatrix() {
         const grid = document.getElementById("alphanum-grid");
         const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".split("");
@@ -813,8 +928,7 @@
                 } else {
                     activeKey = ch;
                     btn.classList.add("selected");
-                    const filtered = repositoryData.filter(i => i.key.toUpperCase() === ch || i.title.toUpperCase().startsWith(ch));
-                    renderCards(filtered);
+                    renderCards(repositoryData.filter(i => i.key.toUpperCase() === ch || i.title.toUpperCase().startsWith(ch)));
                 }
             };
             grid.appendChild(btn);
@@ -825,14 +939,15 @@
         const container = document.getElementById("cards-container");
         document.getElementById("node-count").textContent = items.length + " nodos";
         container.innerHTML = "";
-
         items.forEach(item => {
             const card = document.createElement("div");
             card.className = "knowledge-card";
             card.innerHTML = `
-                <div class="card-tag">[${item.key}] • ${item.category}</div>
-                <div class="card-title">${item.title}</div>
-                <div class="card-desc">${item.desc}</div>
+                <div>
+                    <div class="card-tag">[${item.key}] • ${item.category}</div>
+                    <div class="card-title">${item.title}</div>
+                    <div class="card-desc">${item.desc}</div>
+                </div>
                 ${item.formula ? `<div class="card-formula">${item.formula}</div>` : ""}
             `;
             card.onclick = () => navigateTo("conocimiento://buscar/" + encodeURIComponent(item.title));
@@ -840,54 +955,7 @@
         });
     }
 
-    async function executeKnowledgeSynthesis(query) {
-        const titleEl = document.getElementById("visor-title");
-        const contentEl = document.getElementById("visor-content");
-        titleEl.textContent = "Síntesis Universal: " + query;
-        contentEl.innerHTML = `<p style="color: var(--text-muted);">Consultando núcleo local y enciclopedia global para <strong>${query}</strong>...</p>`;
-        logConsole("Sintetizando conocimiento: " + query, true);
-
-        const localMatch = repositoryData.find(i => i.title.toLowerCase().includes(query.toLowerCase()));
-        let localHtml = "";
-        if (localMatch) {
-            localHtml = `
-                <div style="margin-bottom:10px; padding:10px; background:rgba(48,43,99,0.45); border-radius:12px;">
-                    <strong style="color:var(--gold-primary);">Axioma Local (${localMatch.category}):</strong>
-                    <p style="margin-top:4px;">${localMatch.desc}</p>
-                    ${localMatch.formula ? `<div class="card-formula">${localMatch.formula}</div>` : ""}
-                </div>
-            `;
-        }
-
-        try {
-            const cleanTerm = query.split(" y ")[0];
-            const url = `https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(cleanTerm)}&utf8=&format=json&origin=*`;
-            const res = await fetch(url);
-            const data = await res.json();
-
-            if (data.query && data.query.search && data.query.search.length > 0) {
-                const top = data.query.search[0];
-                const sumRes = await fetch(`https://es.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(top.title)}`);
-                const sumData = await sumRes.json();
-                const pageUrl = sumData.content_urls ? sumData.content_urls.desktop.page : `https://es.wikipedia.org/wiki/${encodeURIComponent(top.title)}`;
-
-                contentEl.innerHTML = localHtml + `
-                    <div>
-                        <strong style="color: var(--cyan-quantum);">Archivo Global (${sumData.title}):</strong>
-                        <p style="margin-top:6px;">${sumData.extract || top.snippet}</p>
-                        <button class="pill-btn" style="margin-top:12px;" onclick="navigateTo('${pageUrl}')">
-                            Abrir Tratado Completo en el Navegador
-                        </button>
-                    </div>
-                `;
-            } else {
-                contentEl.innerHTML = localHtml || `<p>No se hallaron coincidencias externas para "${query}".</p>`;
-            }
-        } catch {
-            contentEl.innerHTML = localHtml || `<p>Modo sin conexión: operando con la base primordial local.</p>`;
-        }
-    }
-
+    // BÓVEDA ETERNA + EXPORTACIÓN / IMPORTACIÓN JSON
     function addCustomKnowledge() {
         const title = document.getElementById("new-title").value.trim();
         const category = document.getElementById("new-category").value.trim() || "Saber Universal";
@@ -912,7 +980,112 @@
         document.getElementById("new-title").value = "";
         document.getElementById("new-category").value = "";
         document.getElementById("new-desc").value = "";
-        logConsole("Nuevo saber inscrito: " + title, true);
+        logConsole("Nuevo saber inscrito en la bóveda: " + title, true);
+    }
+
+    function exportVaultJSON() {
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(repositoryData, null, 2));
+        const a = document.createElement("a");
+        a.href = dataStr;
+        a.download = "CONOCIMIENTO_Boveda_Universal.json";
+        a.click();
+        logConsole("Bóveda exportada en formato JSON.", true);
+    }
+
+    function importVaultJSON(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = e => {
+            try {
+                const imported = JSON.parse(e.target.result);
+                if (Array.isArray(imported)) {
+                    repositoryData = imported;
+                    localStorage.setItem("conocimiento_universal_v1", JSON.stringify(imported));
+                    renderCards(repositoryData);
+                    logConsole("Bóveda restaurada con " + imported.length + " nodos.", true);
+                }
+            } catch {
+                logConsole("Error al leer el archivo de bóveda.");
+            }
+        };
+        reader.readAsText(file);
+    }
+
+    // MAPA NEURONAL DEL SABER (GRAFO INTERACTIVO)
+    function toggleKnowledgeGraph() {
+        const wrapper = document.getElementById("graph-wrapper");
+        const isVisible = wrapper.style.display === "block";
+        wrapper.style.display = isVisible ? "none" : "block";
+        if (!isVisible) renderKnowledgeGraph();
+    }
+
+    function renderKnowledgeGraph() {
+        const gCanvas = document.getElementById("knowledge-graph-canvas");
+        const gCtx = gCanvas.getContext("2d");
+        gCanvas.width = gCanvas.offsetWidth;
+        gCanvas.height = 360;
+
+        const sample = repositoryData.slice(0, 16);
+        graphNodes = sample.map((item, idx) => {
+            const angle = (idx / sample.length) * Math.PI * 2;
+            const radiusX = gCanvas.width * 0.34;
+            const radiusY = gCanvas.height * 0.34;
+            return {
+                x: gCanvas.width / 2 + Math.cos(angle) * radiusX,
+                y: gCanvas.height / 2 + Math.sin(angle) * radiusY,
+                item
+            };
+        });
+
+        gCtx.clearRect(0, 0, gCanvas.width, gCanvas.height);
+
+        // Conexiones al núcleo central
+        graphNodes.forEach(node => {
+            gCtx.beginPath();
+            gCtx.moveTo(gCanvas.width / 2, gCanvas.height / 2);
+            gCtx.lineTo(node.x, node.y);
+            gCtx.strokeStyle = "rgba(255, 215, 0, 0.25)";
+            gCtx.lineWidth = 1;
+            gCtx.stroke();
+        });
+
+        // Sol Central CONOCIMIENTO
+        gCtx.beginPath();
+        gCtx.arc(gCanvas.width / 2, gCanvas.height / 2, 26, 0, Math.PI * 2);
+        gCtx.fillStyle = "#FFD700";
+        gCtx.fill();
+        gCtx.fillStyle = "#090618";
+        gCtx.font = "bold 10px sans-serif";
+        gCtx.textAlign = "center";
+        gCtx.fillText("NÚCLEO", gCanvas.width / 2, gCanvas.height / 2 + 3);
+
+        // Nodos orbitales
+        graphNodes.forEach(node => {
+            gCtx.beginPath();
+            gCtx.arc(node.x, node.y, 12, 0, Math.PI * 2);
+            gCtx.fillStyle = "#302b63";
+            gCtx.strokeStyle = "#00f2fe";
+            gCtx.lineWidth = 2;
+            gCtx.fill();
+            gCtx.stroke();
+
+            gCtx.fillStyle = "#FFD700";
+            gCtx.font = "bold 11px sans-serif";
+            gCtx.fillText(node.item.key, node.x, node.y + 4);
+
+            gCtx.fillStyle = "#f4f1ff";
+            gCtx.font = "10px sans-serif";
+            gCtx.fillText(node.item.title.slice(0, 16), node.x, node.y + 24);
+        });
+
+        gCanvas.onclick = e => {
+            const rect = gCanvas.getBoundingClientRect();
+            const clickX = e.clientX - rect.left;
+            const clickY = e.clientY - rect.top;
+            const clicked = graphNodes.find(n => Math.hypot(n.x - clickX, n.y - clickY) < 18);
+            if (clicked) navigateTo("conocimiento://buscar/" + encodeURIComponent(clicked.item.title));
+        };
     }
 
     function logConsole(msg, highlight = false) {
@@ -963,7 +1136,7 @@
     resizeCanvas();
     initParticles();
     animate();
-    initBrowser();
+    initOS();
 </script>
 </body>
 </html>
