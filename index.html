@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONOCIMIENTO | Repositorio Universal Total</title>
+    <style>
+        :root {
+            --bg-void: #090614;
+            --bg-cosmos: #181236;
+            --bg-nebula: #302b63;
+            --gold-primary: #FFD700;
+            --gold-glow: rgba(255, 215, 0, 0.45);
+            --cyan-quantum: #00f2fe;
+            --text-light: #f4f1ff;
+            --text-muted: #b8b0d8;
+            --glass-bg: rgba(24, 18, 54, 0.78);
+            --glass-border: rgba(255, 215, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top center, var(--bg-nebula) 0%, var(--bg-cosmos) 45%, var(--bg-void) 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        #quantum-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px 16px 60px;
+        }
+
+        /* Cabecera */
+        header {
+            text-align: center;
+            padding: 24px 16px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            box-shadow: 0 0 30px rgba(48, 43, 99, 0.8), inset 0 0 15px rgba(255, 215, 0, 0.15);
+            backdrop-filter: blur(12px);
+            margin-bottom: 22px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(255, 215, 0, 0.15);
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            box-shadow: 0 0 12px var(--gold-glow);
+        }
+
+        h1 {
+            font-size: clamp(2rem, 6vw, 3.2rem);
+            font-weight: 800;
+            letter-spacing: 4px;
+            background: linear-gradient(90deg, #fff6b3, var(--gold-primary), #ffaa00, var(--gold-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 25px rgba(255, 215, 0, 0.3);
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        /* Buscador Universal */
+        .search-hub {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 22px;
+        }
+
+        .search-input {
+            flex: 1 1 280px;
+            max-width: 600px;
+            padding: 14px 22px;
+            border-radius: 999px;
+            border: 1px solid var(--gold-primary);
+            background: rgba(12, 8, 28, 0.85);
+            color: var(--text-light);
+            font-size: 1rem;
+            outline: none;
+            box-shadow: 0 0 18px rgba(255, 215, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            box-shadow: 0 0 25px var(--gold-glow);
+            background: rgba(24, 18, 54, 0.95);
+        }
+
+        .pill-btn {
+            padding: 12px 22px;
+            border-radius: 999px;
+            border: 1px solid var(--gold-primary);
+            background: linear-gradient(135deg, #3c357a, #241e52);
+            color: var(--gold-primary);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            letter-spacing: 0.5px;
+        }
+
+        .pill-btn:hover, .pill-btn.active {
+            background: var(--gold-primary);
+            color: #120c29;
+            box-shadow: 0 0 20px var(--gold-glow);
+            transform: translateY(-2px);
+        }
+
+        /* Navegación de Dimensiones */
+        .dimensions-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .dim-btn {
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            background: rgba(48, 43, 99, 0.5);
+            color: var(--text-light);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .dim-btn:hover, .dim-btn.active {
+            border-color: var(--gold-primary);
+            background: rgba(255, 215, 0, 0.2);
+            color: var(--gold-primary);
+            box-shadow: 0 0 12px var(--gold-glow);
+        }
+
+        /* Matriz Alfanumérica A-Z y 0-9 */
+        .matrix-section {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 18px;
+            margin-bottom: 22px;
+            backdrop-filter: blur(10px);
+        }
+
+        .matrix-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gold-primary);
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .alphanum-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+        }
+
+        .node-key {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            background: rgba(15, 11, 36, 0.8);
+            color: var(--text-light);
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .node-key:hover, .node-key.selected {
+            background: var(--gold-primary);
+            color: #0e0924;
+            box-shadow: 0 0 15px var(--gold-glow);
+            transform: scale(1.12);
+        }
+
+        /* Paneles Principales */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 820px) {
+            .grid-layout {
+                grid-template-columns: 1.35fr 0.85fr;
+            }
+        }
+
+        .panel {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 20px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+
+        .panel-header h2 {
+            font-size: 1.15rem;
+            color: var(--gold-primary);
+            letter-spacing: 1px;
+        }
+
+        /* Tarjetas de Conocimiento */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 14px;
+        }
+
+        .knowledge-card {
+            background: rgba(16, 12, 40, 0.85);
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            border-radius: 18px;
+            padding: 15px;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .knowledge-card:hover {
+            border-color: var(--gold-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.2);
+        }
+
+        .card-tag {
+            font-size: 0.7rem;
+            color: var(--cyan-quantum);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--gold-primary);
+            margin-bottom: 6px;
+        }
+
+        .card-desc {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+            margin-bottom: 10px;
+        }
+
+        .card-formula {
+            background: rgba(48, 43, 99, 0.55);
+            padding: 6px 10px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            color: #fff3a1;
+            border-left: 3px solid var(--gold-primary);
+        }
+
+        /* Visor de Síntesis Universal & Consola */
+        .visor-box {
+            background: rgba(10, 7, 26, 0.9);
+            border: 1px solid rgba(0, 242, 254, 0.35);
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 16px;
+            min-height: 190px;
+        }
+
+        .visor-title {
+            color: var(--cyan-quantum);
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .visor-content {
+            font-size: 0.9rem;
+            line-height: 1.55;
+            color: var(--text-light);
+        }
+
+        .console-log {
+            background: #060410;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 16px;
+            padding: 12px;
+            height: 180px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.78rem;
+            color: #9ef0ff;
+        }
+
+        .log-entry {
+            margin-bottom: 6px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+            padding-bottom: 4px;
+        }
+
+        .log-gold {
+            color: var(--gold-primary);
+        }
+
+        /* Bóveda Personal (LocalStorage) */
+        .vault-form {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .vault-input {
+            padding: 10px 14px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            background: rgba(12, 8, 28, 0.9);
+            color: var(--text-light);
+            font-size: 0.85rem;
+            outline: none;
+        }
+
+        .loader {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--gold-primary);
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="quantum-canvas"></canvas>
+
+<div class="container">
+    <header>
+        <div class="badge">Repositorio Cuántico • Nivel Omni-Universal</div>
+        <h1>CONOCIMIENTO</h1>
+        <p class="subtitle">Archivo maestro donde convergen las ciencias exactas, la filosofía primordial, el cosmos, la materia, la vida y la red global de saberes humanos.</p>
+    </header>
+
+    <!-- Buscador Universal -->
+    <div class="search-hub">
+        <input type="text" id="universal-query" class="search-input" placeholder="Consulta cualquier ley, átomo, filósofo, estrella o concepto del universo..." onkeypress="if(event.key==='Enter') executeUniversalSearch()">
+        <button class="pill-btn" onclick="executeUniversalSearch()">Explorar Todo</button>
+        <button class="pill-btn" onclick="synthesizeRandomOmniscience()">Oráculo Aleatorio</button>
+    </div>
+
+    <!-- Dimensiones del Saber -->
+    <div class="dimensions-bar" id="dimensions-bar">
+        <button class="dim-btn active" onclick="filterDimension('ALL', this)">Todo el Universo</button>
+        <button class="dim-btn" onclick="filterDimension('Física & Cosmos', this)">Física & Cosmos</button>
+        <button class="dim-btn" onclick="filterDimension('Matemáticas & Lógica', this)">Matemáticas & Lógica</button>
+        <button class="dim-btn" onclick="filterDimension('Química & Materia', this)">Química & Materia</button>
+        <button class="dim-btn" onclick="filterDimension('Vida & Ecología', this)">Vida & Ecología</button>
+        <button class="dim-btn" onclick="filterDimension('Filosofía & Conciencia', this)">Filosofía & Conciencia</button>
+        <button class="dim-btn" onclick="filterDimension('Tecnología & Código', this)">Tecnología & Código</button>
+        <button class="dim-btn" onclick="filterDimension('Historia & Civilización', this)">Historia & Civilización</button>
+    </div>
+
+    <!-- Matriz Alfanumérica A-Z y 0-9 -->
+    <div class="matrix-section">
+        <div class="matrix-title">Índice Cuántico Alfanumérico (A–Z • 0–9)</div>
+        <div class="alphanum-grid" id="alphanum-grid"></div>
+    </div>
+
+    <!-- Cuerpo Principal -->
+    <div class="grid-layout">
+        <!-- Columna Izquierda: Nodos Fundamentales -->
+        <div class="panel">
+            <div class="panel-header">
+                <h2 id="panel-list-title">Nodos Fundamentales del Saber</h2>
+                <span id="node-count" style="font-size: 0.8rem; color: var(--gold-primary);"></span>
+            </div>
+            <div class="cards-container" id="cards-container"></div>
+        </div>
+
+        <!-- Columna Derecha: Visor de Síntesis y Consola -->
+        <div class="panel">
+            <div class="panel-header">
+                <h2>Visor de Síntesis Total</h2>
+                <span style="font-size: 0.75rem; color: var(--cyan-quantum);">ENLACE ACTIVO</span>
+            </div>
+
+            <div class="visor-box" id="visor-box">
+                <div class="visor-title" id="visor-title">Bienvenido al Núcleo Conocimiento</div>
+                <div class="visor-content" id="visor-content">
+                    Selecciona cualquier nodo fundamental, pulsa una letra o número en la matriz A–Z / 0–9, o escribe cualquier término en el buscador superior para extraer conocimiento profundo tanto de la base primordial interna como de la enciclopedia global en tiempo real.
+                </div>
+            </div>
+
+            <!-- Inyector de Nuevo Conocimiento -->
+            <div class="panel-header" style="margin-top: 10px;">
+                <h2>Expandir Repositorio</h2>
+            </div>
+            <div class="vault-form">
+                <input type="text" id="new-title" class="vault-input" placeholder="Título del nuevo saber o axioma...">
+                <input type="text" id="new-category" class="vault-input" placeholder="Dimensión (ej. Física & Cosmos, Filosofía...)">
+                <input type="text" id="new-desc" class="vault-input" placeholder="Síntesis o fórmula esencial...">
+                <button class="pill-btn" style="width: 100%; padding: 10px;" onclick="addCustomKnowledge()">Inscribir en la Memoria Eterna</button>
+            </div>
+
+            <!-- Consola Cuántica -->
+            <div class="panel-header" style="margin-top: 18px;">
+                <h2>Bitácora Cuántica</h2>
+            </div>
+            <div class="console-log" id="console-log"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Base primordial de axiomas y leyes universales
+    const primordialKnowledge = [
+        { key: "0", title: "Cero Absoluto y Vacío Cuántico", category: "Física & Cosmos", desc: "Estado de mínima energía posible (0 K = -273.15 °C). Incluso en el vacío total persisten fluctuaciones cuánticas de partículas virtuales.", formula: "E₀ = ½ ℏω  |  T = 0 K" },
+        { key: "1", title: "Unidad e Identidad Fundamental", category: "Matemáticas & Lógica", desc: "El origen de los números naturales y la identidad multiplicativa. En física, la conservación de la probabilidad total en un sistema cuántico.", formula: "e^(iπ) + 1 = 0" },
+        { key: "2", title: "Dualidad Onda-Partícula", category: "Física & Cosmos", desc: "Toda entidad cuántica, como el fotón o el electrón, exhibe propiedades tanto de onda como de corpúsculo según cómo se observe.", formula: "λ = h / p" },
+        { key: "3", title: "Dimensiones Espaciales y Topología", category: "Matemáticas & Lógica", desc: "El espacio observable posee 3 dimensiones espaciales más el tiempo, mientras la física teórica modela variedades de dimensiones superiores.", formula: "ds² = -c²dt² + dx² + dy² + dz²" },
+        { key: "4", title: "Cuatro Fuerzas Fundamentales", category: "Física & Cosmos", desc: "Gravedad, electromagnetismo, interacción nuclear fuerte y nuclear débil: los cuatro pilares que gobiernan toda interacción en el cosmos.", formula: "Gμν + Λgμν = (8πG/c⁴) Tμν" },
+        { key: "5", title: "Sólidos Platónicos", category: "Matemáticas & Lógica", desc: "Los únicos cinco poliedros regulares convexos posibles en tres dimensiones: tetraedro, cubo, octaedro, dodecaedro e icosaedro.", formula: "V - A + C = 2" },
+        { key: "6", title: "Carbono: Arquitecto de la Vida", category: "Química & Materia", desc: "Elemento número 6 de la tabla periódica. Su tetravalencia permite formar cadenas complejas, ADN, proteínas y moléculas orgánicas.", formula: "Z = 6  |  1s² 2s² 2p²" },
+        { key: "7", title: "Espectro Electromagnético Visible", category: "Física & Cosmos", desc: "La dispersión de la luz blanca revela las longitudes de onda visibles y explica el azul del cielo y los atardeceres rojizos por dispersión de Rayleigh.", formula: "c = λ · f" },
+        { key: "8", title: "Regla del Octeto y Enlace Químico", category: "Química & Materia", desc: "Los átomos tienden a completar ocho electrones en su capa de valencia para alcanzar la estabilidad energética de los gases nobles.", formula: "ΔEN → Enlace Iónico / Covalente" },
+        { key: "9", title: "Nueve Sinfonías y Armonía Matemática", category: "Filosofía & Conciencia", desc: "La música como proporción numérica vibrante, desde las escalas pitagóricas hasta las estructuras sinfónicas universales.", formula: "fₙ = f₀ · 2^(n/12)" },
+        { key: "A", title: "Átomo y Estructura Subatómica", category: "Química & Materia", desc: "Unidad básica de la materia compuesta por un núcleo denso de protones y neutrones rodeado por orbitales probabilísticos de electrones.", formula: "Ĥψ = Eψ" },
+        { key: "B", title: "Big Bang y Expansión Cósmica", category: "Física & Cosmos", desc: "Origen cosmológico hace 13.800 millones de años a partir de un estado de densidad y temperatura extremas, evidenciado por la radiación de fondo.", formula: "v = H₀ · d" },
+        { key: "C", title: "Conciencia y Mundo de las Ideas", category: "Filosofía & Conciencia", desc: "Desde la alegoría de la caverna de Platón hasta la neurociencia moderna: la capacidad de la mente para contemplar verdades universales.", formula: "Cogito, ergo sum" },
+        { key: "D", title: "ADN y Código Genético Universal", category: "Vida & Ecología", desc: "Doble hélice molecular que almacena las instrucciones hereditarias de todos los seres vivos conocidos mediante cuatro bases nitrogenadas.", formula: "A-T  |  C-G" },
+        { key: "E", title: "Entropía y Flecha del Tiempo", category: "Física & Cosmos", desc: "Segunda ley de la termodinámica: en todo sistema aislado, el desorden o número de microestados posibles tiende a aumentar.", formula: "S = k_B · ln(Ω)" },
+        { key: "F", title: "Fotón y Velocidad de la Luz", category: "Física & Cosmos", desc: "Cuanto elemental de radiación electromagnética sin masa en reposo que viaja a la velocidad límite universal en el vacío.", formula: "E = h · f  |  c ≈ 299,792,458 m/s" },
+        { key: "G", title: "Gravitación Universal y Relatividad", category: "Física & Cosmos", desc: "La masa y la energía curvan el tejido del espacio-tiempo, dictando el movimiento de planetas, estrellas y galaxias.", formula: "F = G · (m₁m₂) / r²" },
+        { key: "H", title: "Hidrógeno: Combustible Estelar", category: "Química & Materia", desc: "El elemento más abundante del universo (75% de la materia bariónica). Su fusión nuclear en helio enciende las estrellas.", formula: "4 ¹H → ⁴He + 2e⁺ + 2νₑ + Energía" },
+        { key: "I", title: "Inteligencia Algorítmica y Cómputo", category: "Tecnología & Código", desc: "Procesamiento universal de información mediante lógica simbólica, máquinas de Turing y redes neuronales artificiales.", formula: "I(x) = -log₂ P(x)" },
+        { key: "J", title: "Jerarquía Trófica y Ecosistemas", category: "Vida & Ecología", desc: "Flujo de energía desde productores autótrofos hasta consumidores y descomponedores en equilibrio dinámico con la biosfera.", formula: "Eficiencia Trófica ≈ 10%" },
+        { key: "K", title: "Kepler y Mecánica Celeste", category: "Física & Cosmos", desc: "Leyes que describen las órbitas elípticas de los planetas alrededor del Sol y la armonía entre su periodo orbital y su distancia.", formula: "T² ∝ a³" },
+        { key: "L", title: "Lógica Formal y Teoremas de Gödel", category: "Matemáticas & Lógica", desc: "Todo sistema axiomático consistente capaz de expresar la aritmética contiene proposiciones verdaderas que no pueden demostrarse dentro de él.", formula: "∀x (P(x) → Q(x))" },
+        { key: "M", title: "Memoria Histórica de la Humanidad", category: "Historia & Civilización", desc: "Evolución de las sociedades humanas desde la invención de la escritura hasta la Edad Contemporánea y la era digital global.", formula: "Pasado → Comprensión → Futuro" },
+        { key: "N", title: "Nomenclatura Química Sistemática", category: "Química & Materia", desc: "Lenguaje universal IUPAC para nombrar compuestos inorgánicos y orgánicos según su composición atómica y estados de oxidación.", formula: "Fe₂O₃ (Trióxido de dihierro)" },
+        { key: "O", title: "Ondas Gravitacionales", category: "Física & Cosmos", desc: "Ondulaciones en la curvatura del espacio-tiempo producidas por eventos cósmicos cataclísmicos como la fusión de agujeros negros.", formula: "hμν = gμν - ημν" },
+        { key: "P", title: "Principio de Incertidumbre", category: "Física & Cosmos", desc: "Límite fundamental de la naturaleza que impide conocer simultáneamente y con precisión arbitraria la posición y el momento de una partícula.", formula: "Δx · Δp ≥ ℏ / 2" },
+        { key: "Q", title: "Quarks y Modelo Estándar", category: "Física & Cosmos", desc: "Constituyentes elementales de protones y neutrones unidos por gluones mediante la fuerza nuclear fuerte.", formula: "u, d, c, s, t, b" },
+        { key: "R", title: "Relatividad Especial (E = mc²)", category: "Física & Cosmos", desc: "Equivalencia fundamental entre masa y energía: una pequeña cantidad de masa contiene una inmensa cantidad de energía.", formula: "E = m · c²" },
+        { key: "S", title: "Sócrates y la Mayéutica", category: "Filosofía & Conciencia", desc: "El arte filosófico de alcanzar la verdad mediante el diálogo crítico y el reconocimiento de la propia ignorancia como inicio de la sabiduría.", formula: "Sólo sé que no sé nada" },
+        { key: "T", title: "Termodinámica y Conservación", category: "Física & Cosmos", desc: "La energía no se crea ni se destruye, únicamente se transforma de una manifestación física a otra.", formula: "ΔU = Q - W" },
+        { key: "U", title: "Universo Observable y Materia Oscura", category: "Física & Cosmos", desc: "El cosmos visible abarca 93 mil millones de años luz, pero el 95% de su contenido total corresponde a materia oscura y energía oscura.", formula: "Ω_total ≈ 1.00" },
+        { key: "V", title: "Voltaje, Corriente y Electrotecnia", category: "Tecnología & Código", desc: "Relación fundamental entre tensión eléctrica, intensidad de corriente (AC/DC) y resistencia en circuitos eléctricos.", formula: "V = I · R" },
+        { key: "W", title: "Web Semántica y Red Global", category: "Tecnología & Código", desc: "Interconexión planetaria de nodos de información abierta que democratiza el acceso instantáneo al saber humano.", formula: "HTTP / HTML / Protocolos Abiertos" },
+        { key: "X", title: "Rayos X y Cristalografía", category: "Física & Cosmos", desc: "Radiación electromagnética de alta energía que permitió descubrir la estructura interna de los cristales y la doble hélice del ADN.", formula: "nλ = 2d · sin(θ)" },
+        { key: "Y", title: "Yin-Yang y Complementariedad", category: "Filosofía & Conciencia", desc: "Principio filosófico oriental que comprende la realidad como la interacción armónica de fuerzas opuestas pero interdependientes.", formula: "Equilibrio Dinámico" },
+        { key: "Z", title: "Zero-Knowledge y Criptografía Cuántica", category: "Tecnología & Código", desc: "Protocolos matemáticos avanzados que permiten verificar la verdad de un conocimiento sin revelar la información subyacente.", formula: "P(Verificación) → 1" }
+    ];
+
+    let activeDimension = "ALL";
+    let activeKey = null;
+    let repositoryData = [];
+
+    // Cargar datos guardados + primordiales
+    function initRepository() {
+        const saved = JSON.parse(localStorage.getItem("conocimiento_universal_v1") || "[]");
+        repositoryData = [...saved, ...primordialKnowledge];
+        buildAlphanumMatrix();
+        renderCards(repositoryData);
+        logConsole("Núcleo CONOCIMIENTO inicializado con " + repositoryData.length + " axiomas universales.", true);
+    }
+
+    // Construir matriz A-Z y 0-9
+    function buildAlphanumMatrix() {
+        const grid = document.getElementById("alphanum-grid");
+        const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".split("");
+        grid.innerHTML = "";
+        chars.forEach(ch => {
+            const btn = document.createElement("button");
+            btn.className = "node-key";
+            btn.textContent = ch;
+            btn.onclick = () => selectAlphanumKey(ch, btn);
+            grid.appendChild(btn);
+        });
+    }
+
+    function selectAlphanumKey(char, btnElement) {
+        document.querySelectorAll(".node-key").forEach(b => b.classList.remove("selected"));
+        if (activeKey === char) {
+            activeKey = null;
+            filterAndRender();
+            logConsole("Filtro alfanumérico liberado. Mostrando totalidad.");
+            return;
+        }
+        activeKey = char;
+        btnElement.classList.add("selected");
+        filterAndRender();
+        logConsole("Nodo alfanumérico [" + char + "] sintonizado.", true);
+    }
+
+    function filterDimension(dim, btnElement) {
+        document.querySelectorAll(".dim-btn").forEach(b => b.classList.remove("active"));
+        btnElement.classList.add("active");
+        activeDimension = dim;
+        filterAndRender();
+        logConsole("Dimensión cambiada a: " + dim);
+    }
+
+    function filterAndRender() {
+        let filtered = repositoryData;
+        if (activeDimension !== "ALL") {
+            filtered = filtered.filter(item => item.category === activeDimension);
+        }
+        if (activeKey) {
+            filtered = filtered.filter(item =>
+                item.key.toUpperCase() === activeKey ||
+                item.title.toUpperCase().startsWith(activeKey)
+            );
+        }
+        renderCards(filtered);
+    }
+
+    function renderCards(items) {
+        const container = document.getElementById("cards-container");
+        const countLabel = document.getElementById("node-count");
+        countLabel.textContent = items.length + " nodos activos";
+        container.innerHTML = "";
+
+        if (items.length === 0) {
+            container.innerHTML = `<p style="color: var(--text-muted); grid-column: 1/-1; text-align:center; padding: 20px;">No hay nodos locales exactos para este filtro. Usa el buscador superior para consultar la enciclopedia universal en vivo.</p>`;
+            return;
+        }
+
+        items.forEach(item => {
+            const card = document.createElement("div");
+            card.className = "knowledge-card";
+            card.innerHTML = `
+                <div>
+                    <div class="card-tag">[${item.key}] • ${item.category}</div>
+                    <div class="card-title">${item.title}</div>
+                    <div class="card-desc">${item.desc}</div>
+                </div>
+                ${item.formula ? `<div class="card-formula">${item.formula}</div>` : ""}
+            `;
+            card.onclick = () => inspectNode(item);
+            container.appendChild(card);
+        });
+    }
+
+    // Inspeccionar nodo y enriquecer con Wikipedia API
+    async function inspectNode(item) {
+        const titleEl = document.getElementById("visor-title");
+        const contentEl = document.getElementById("visor-content");
+        titleEl.textContent = item.title;
+        contentEl.innerHTML = `
+            <p style="margin-bottom:10px;"><strong>Dimensión:</strong> ${item.category}</p>
+            <p style="margin-bottom:10px;">${item.desc}</p>
+            ${item.formula ? `<div class="card-formula" style="margin-bottom:12px;">Principio / Ecuación: ${item.formula}</div>` : ""}
+            <div id="wiki-enrichment" style="color: var(--text-muted); font-size: 0.85rem;">
+                <span class="loader"></span> Sincronizando expansión universal desde red global...
+            </div>
+        `;
+        logConsole("Analizando nodo: " + item.title, true);
+
+        const cleanQuery = item.title.split(" y ")[0].split(":")[0];
+        await fetchGlobalKnowledge(cleanQuery, "wiki-enrichment");
+    }
+
+    // Buscador Universal Total (Local + Wikipedia API en español)
+    async function executeUniversalSearch() {
+        const query = document.getElementById("universal-query").value.trim();
+        if (!query) return;
+
+        logConsole("Búsqueda universal lanzada: '" + query + "'", true);
+
+        // Filtrar coincidencias locales
+        const localMatches = repositoryData.filter(item =>
+            item.title.toLowerCase().includes(query.toLowerCase()) ||
+            item.desc.toLowerCase().includes(query.toLowerCase()) ||
+            item.category.toLowerCase().includes(query.toLowerCase())
+        );
+
+        if (localMatches.length > 0) {
+            renderCards(localMatches);
+        }
+
+        const titleEl = document.getElementById("visor-title");
+        const contentEl = document.getElementById("visor-content");
+        titleEl.textContent = "Síntesis Universal: " + query;
+        contentEl.innerHTML = `<div id="global-result"><span class="loader"></span> Accediendo al tejido global del conocimiento para "${query}"...</div>`;
+
+        await fetchGlobalKnowledge(query, "global-result");
+    }
+
+    async function fetchGlobalKnowledge(searchTerm, targetElementId) {
+        const target = document.getElementById(targetElementId);
+        if (!target) return;
+
+        try {
+            const url = `https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(searchTerm)}&utf8=&format=json&origin=*`;
+            const res = await fetch(url);
+            const data = await res.json();
+
+            if (data.query && data.query.search && data.query.search.length > 0) {
+                const topResult = data.query.search[0];
+                const summaryUrl = `https://es.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topResult.title)}`;
+                const sumRes = await fetch(summaryUrl);
+                const sumData = await sumRes.json();
+
+                target.innerHTML = `
+                    <div style="border-top: 1px solid rgba(255,215,0,0.25); padding-top: 10px; margin-top: 8px;">
+                        <strong style="color: var(--gold-primary);">Archivo Global Verificado (${sumData.title}):</strong>
+                        <p style="margin-top: 6px; color: var(--text-light);">${sumData.extract || topResult.snippet}</p>
+                        ${sumData.content_urls ? `<a href="${sumData.content_urls.desktop.page}" target="_blank" style="display:inline-block; margin-top:10px; color: var(--cyan-quantum); text-decoration:none; font-weight:bold;">Abrir tratado completo ↗</a>` : ""}
+                    </div>
+                `;
+                logConsole("Enlace global completado para: " + sumData.title);
+            } else {
+                target.innerHTML = `<p style="color: var(--text-muted);">No se encontraron registros externos adicionales para "${searchTerm}". Puedes inscribirlo manualmente en el repositorio.</p>`;
+            }
+        } catch (err) {
+            target.innerHTML = `<p style="color: var(--text-muted);">Modo autónomo sin conexión activa: operando con la base primordial local de CONOCIMIENTO.</p>`;
+            logConsole("Operando en modo núcleo autónomo offline.");
+        }
+    }
+
+    // Oráculo Aleatorio
+    function synthesizeRandomOmniscience() {
+        const randomItem = repositoryData[Math.floor(Math.random() * repositoryData.length)];
+        inspectNode(randomItem);
+    }
+
+    // Guardar nuevo conocimiento permanente
+    function addCustomKnowledge() {
+        const title = document.getElementById("new-title").value.trim();
+        const category = document.getElementById("new-category").value.trim() || "Conocimiento Universal";
+        const desc = document.getElementById("new-desc").value.trim();
+
+        if (!title || !desc) {
+            logConsole("Error: Se requiere título y síntesis para inscribir conocimiento.");
+            return;
+        }
+
+        const firstChar = title.charAt(0).toUpperCase();
+        const newEntry = {
+            key: /[A-Z0-9]/.test(firstChar) ? firstChar : "Ω",
+            title,
+            category,
+            desc,
+            formula: "Axioma Inscripto por el Guardián"
+        };
+
+        const saved = JSON.parse(localStorage.getItem("conocimiento_universal_v1") || "[]");
+        saved.unshift(newEntry);
+        localStorage.setItem("conocimiento_universal_v1", JSON.stringify(saved));
+
+        repositoryData.unshift(newEntry);
+        filterAndRender();
+        inspectNode(newEntry);
+
+        document.getElementById("new-title").value = "";
+        document.getElementById("new-category").value = "";
+        document.getElementById("new-desc").value = "";
+
+        logConsole("Nuevo conocimiento inscrito eternamente: " + title, true);
+    }
+
+    function logConsole(msg, highlight = false) {
+        const consoleEl = document.getElementById("console-log");
+        const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        const entry = document.createElement("div");
+        entry.className = "log-entry" + (highlight ? " log-gold" : "");
+        entry.textContent = `[${time}] ${msg}`;
+        consoleEl.prepend(entry);
+    }
+
+    // Animación de partículas cósmicas
+    const canvas = document.getElementById("quantum-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+
+    function createParticles() {
+        particles = [];
+        const count = Math.min(65, Math.floor(window.innerWidth / 18));
+        for (let i = 0; i < count; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 0.35,
+                vy: (Math.random() - 0.5) * 0.35,
+                r: Math.random() * 2 + 0.6,
+                gold: Math.random() > 0.4
+            });
+        }
+    }
+
+    function animateCosmos() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p, idx) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+            if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = p.gold ? "rgba(255, 215, 0, 0.65)" : "rgba(0, 242, 254, 0.5)";
+            ctx.fill();
+
+            for (let j = idx + 1; j < particles.length; j++) {
+                const p2 = particles[j];
+                const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                if (dist < 110) {
+                    ctx.beginPath();
+                    ctx.moveTo(p.x, p.y);
+                    ctx.lineTo(p2.x, p2.y);
+                    ctx.strokeStyle = `rgba(255, 215, 0, ${0.14 * (1 - dist / 110)})`;
+                    ctx.lineWidth = 0.6;
+                    ctx.stroke();
+                }
+            }
+        });
+        requestAnimationFrame(animateCosmos);
+    }
+
+    window.addEventListener("resize", () => {
+        resizeCanvas();
+        createParticles();
+    });
+
+    resizeCanvas();
+    createParticles();
+    animateCosmos();
+    initRepository();
+</script>
+</body>
+</html>
